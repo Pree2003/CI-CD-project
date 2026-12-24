@@ -17,7 +17,19 @@ pipeline {
                 }
             }
         }
+       
+        stage('SonarQube Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
 
+                    withSonarQubeEnv('SonarQube-Server') {
+                        sh "${scannerHome}/bin/sonar-scanner -Dsonar.projectKey=ci-cd-project -Dsonar.sources=."
+                    }
+                }
+            }
+        }
+        
         stage('Package') {
             steps {
                 script {
